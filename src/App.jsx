@@ -153,7 +153,7 @@ const EXPERIENCE_DATA = [
     role: 'Production Technologist Intern',
     company: 'Airbus Aerostructures',
     dept: 'Machining Department — Ghimbav, Brașov',
-    date: 'Jul 2026 – Present',
+    date: 'Jul – Oct 2026',
     bullets: [
       'Managed SAP Quality Management notifications, non-conformity tracking, and full process traceability across a high-precision aerospace CNC machining environment (Grob 350 / Grob 550).',
       'Conducted first-shift quality inspections and CNC setup verification — including Vericut simulation validation before production runs — preventing downstream defects in large-scale series.',
@@ -188,6 +188,46 @@ const EXPERIENCE_DATA = [
 ]
 
 const BLOG_POSTS = [
+  {
+    id: 7,
+    title: 'Why Online Resume Builders Are a Scam (And Why I Built a Free, Local-First Alternative)',
+    date: '2026-11-10',
+    readTime: '4 min',
+    tags: ['Career Insights', 'Privacy', 'Open Source'],
+    summary: `Paywalls, trackers and recurring charges for a document you wrote yourself. So I built a free, local-first alternative.`,
+    content: [
+      `If you’ve ever spent 45 minutes carefully crafting your CV on a stylish resume-building website, you already know the exact trap I’m talking about.`,
+      `You pick a clean template, tweak the fonts, summarize your experience, and click “Download PDF.”`,
+      `Then comes the paywall.`,
+      `Suddenly, you’re asked for a $2.99 “14-day trial” that quietly converts into a $30/month recurring subscription. Or worse: you pay, download the file, and realize the layout broke, the ATS optimization was a marketing lie, and you have zero proof the service delivered any real value.`,
+      `These websites prey on job seekers—especially students and early-career professionals—at their most vulnerable. They lock your own data behind payment gateways and sell your personal details under the guise of "career tools."`,
+      `I officially declare myself their #1 enemy.`,
+      `## The Big Lie of "Freemium" CV Builders`,
+      `Most modern resume builder platforms operate on predatory friction:`,
+      `• Hidden Paywalls: They hide pricing until after you’ve invested time and effort into entering your data.`,
+      `• Data Harvesting & Tracking: Your full work history, phone number, email, and home address sit on third-party servers, tracked across cookies, trackers, and ad networks.`,
+      `• Overpriced Templates: They sell basic HTML/CSS layouts wrapped in sleek marketing, offering no actual proof that their "AI-optimized" templates do anything to get you hired.`,
+      `It’s completely unprofessional, and job seekers deserve better.`,
+      `## Building the Anti-Scam CV Maker`,
+      `Instead of complaining about it, I decided to build the exact opposite.`,
+      `I created a 100% free, fully local, open-source CV maker—available right now at https://tudor-halasag.github.io/cv-maker`,
+      `Here is how it’s strictly built differently:`,
+      `• 🔒 Zero Tracking & Cookie-Free: No analytics, no tracking cookies, no advertising scripts. Your session is completely private.`,
+      `• 💻 100% Local Execution: Everything runs right inside your browser. Your personal data never touches an external server, database, or cloud storage. When you close the tab, it’s gone from the web—saved only locally on your machine if you choose to export it.`,
+      `• 🆓 Truly Free & GitHub-Licensed: Open-source under an open license. No hidden trials, no credit card prompts, no "upgrades."`,
+      `• 🎓 Built for Students & Job Seekers: Designed specifically to help students and professionals format clean, scannable resumes without getting ripped off.`,
+      `## Better CVs, Total Control`,
+      `The goal isn't just to provide a free tool—it's to give people a better understanding of how a good CV actually works.`,
+      `A great resume doesn't need fancy, colorful progress bars or proprietary fonts that confuse Applicant Tracking Systems (ATS). It needs clear structure, honest impact, concise formatting, and zero paywalls standing between you and your application.`,
+      `Because the project is open source on GitHub, anyone can inspect the code, host their own version, customize templates, or learn how to build their own custom CV tools.`,
+      `Stop paying monthly subscriptions just to export a document you wrote yourself.`,
+      `## Key Highlights of the Project`,
+      `• Try the Tool: https://tudor-halasag.github.io/cv-maker`,
+      `• Privacy: Zero server-side data storage.`,
+      `• Cost: $0, forever.`,
+      `Check out the tool, build your CV for free, and take control of your own data!`,
+    ],
+  },
   {
     id: 1,
     title: 'When Networks Beat Knowledge: The Hidden Reality of the Hiring System',
@@ -427,6 +467,20 @@ function Sidebar({ activeNav, onNav, mobileOpen, setMobileOpen }) {
 /* ═══════════════════════════════════════════════════════
    BLOG
 ═══════════════════════════════════════════════════════ */
+function linkify(text) {
+  return text.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
+    /^https?:\/\//.test(part)
+      ? <a key={i} href={part} target="_blank" rel="noopener">{part}</a>
+      : part
+  )
+}
+
+function renderBlock(para, i) {
+  if (para.startsWith('## ')) return <h3 key={i} className="blog-h">{para.slice(3)}</h3>
+  if (para.startsWith('• ')) return <p key={i} className="blog-li">{linkify(para.slice(2))}</p>
+  return <p key={i}>{linkify(para)}</p>
+}
+
 function BlogModal({ post, onClose }) {
   useEffect(() => {
     document.body.style.overflow = 'hidden'
@@ -447,7 +501,7 @@ function BlogModal({ post, onClose }) {
         </div>
         <h2 className="blog-modal-title">{post.title}</h2>
         <div className="blog-modal-body">
-          {post.content.map((para, i) => <p key={i}>{para}</p>)}
+          {post.content.map(renderBlock)}
         </div>
       </div>
     </div>
